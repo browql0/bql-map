@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sand-50: #FDFBF7;
+  --sand-100: #F9F6F0;
+  --sand-900: #2A251E;
+  --terracotta: #C05E44;
+  --majorelle: #2143D1;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--sand-50);
+  color: var(--sand-900);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+@layer components {
+  .elevated-card {
+    background-color: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 40px -10px rgba(42, 37, 30, 0.06);
+    border: 1px solid rgba(42, 37, 30, 0.04);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px -10px rgba(42, 37, 30, 0.12);
+  }
+
+  .btn-primary {
+    background-color: var(--terracotta);
+    color: white;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover {
+    background-color: #A3462E;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(192, 94, 68, 0.3);
+  }
+
+  .btn-secondary {
+    background-color: white;
+    color: var(--sand-900);
+    border: 1px solid rgba(42, 37, 30, 0.1);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(42, 37, 30, 0.2);
+    background-color: var(--sand-100);
+  }
+
+  .pill-active {
+    background-color: var(--sand-900);
+    color: white;
+  }
+  .pill-inactive {
+    background-color: white;
+    color: var(--sand-900);
+    border: 1px solid rgba(42, 37, 30, 0.1);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ─── Leaflet Light Mode ─────────────────────── */
+.leaflet-container {
+  background: var(--sand-100) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.leaflet-popup-content-wrapper {
+  background: white !important;
+  border-radius: 16px !important;
+  box-shadow: 0 15px 40px rgba(42, 37, 30, 0.15) !important;
+  color: var(--sand-900) !important;
+  padding: 4px;
+}
+.leaflet-popup-tip {
+  background: white !important;
+}
+.leaflet-popup-close-button {
+  color: #999 !important;
+  font-size: 20px !important;
+  margin-top: 4px;
+  margin-right: 4px;
+}
+.leaflet-bar {
+  display: none !important;
+}
+.leaflet-control-attribution {
+  background: rgba(255,255,255,0.8) !important;
+  color: #666 !important;
+}
+
+/* ─── Custom Scrollbar ──────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(42, 37, 30, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(42, 37, 30, 0.3);
+}
+
+::selection {
+  background: rgba(192, 94, 68, 0.2);
+  color: var(--sand-900);
+}
